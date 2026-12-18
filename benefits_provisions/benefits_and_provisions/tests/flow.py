@@ -47,6 +47,8 @@ def setup():
 	if not frappe.db.exists("Holiday List", hl):
 		frappe.get_doc({"doctype": "Holiday List", "holiday_list_name": hl, "from_date": "2024-01-01", "to_date": "2027-12-31"}).insert()
 	frappe.db.set_value("Company", CO, "default_holiday_list", hl)
+	if frappe.db.exists("DocType", "Holiday List Assignment") and not frappe.db.exists("Holiday List Assignment", {"assigned_to": CO, "docstatus": 1}):
+		frappe.get_doc({"doctype": "Holiday List Assignment", "applicable_for": "Company", "assigned_to": CO, "holiday_list": hl, "from_date": "2024-01-01"}).submit()  # v16
 	for lt in ("BP Annual Leave",):
 		if not frappe.db.exists("Leave Type", lt):
 			frappe.get_doc({"doctype": "Leave Type", "leave_type_name": lt, "allow_encashment": 1, "include_holiday": 1, "max_leaves_allowed": 30}).insert()

@@ -49,6 +49,19 @@ bench --site your.site migrate
 
 Requires ERPNext and HRMS. The same branch works on v15 and v16 (`version-15` and `version-16` branches are also published for bench).
 
+Tested on:
+
+| Frappe | ERPNext | HRMS |
+|---|---|---|
+| 15.131 | 15.129 | 15.64 |
+| 16.67 | 16.64 | 16.61 |
+
+End-to-end check (creates its own test company, run it on a test site only):
+
+```bash
+bench --site test.local execute benefits_provisions.benefits_and_provisions.tests.flow.run
+```
+
 ## Setup
 
 1. **Provision Type** → create one with basis *End of Service (Employees)* and one with *Annual Leave (Employees)*:

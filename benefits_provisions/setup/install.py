@@ -28,7 +28,10 @@ def after_install():
 
 def after_migrate():
 	"""Give every employee Provision Type its wage components (also maps the old include_* tick boxes)."""
-	from benefits_provisions.benefits_and_provisions.utils import EMPLOYEE_BASES, default_wage_components
+	from benefits_provisions.benefits_and_provisions.utils import EMPLOYEE_BASES, NOT_WAGE, default_wage_components
+
+	# totals such as CTC / Annual Gross Earning (v16) are never part of the monthly wage
+	frappe.db.delete("Provision Wage Component", {"parenttype": "Provision Type", "fieldname": ("in", list(NOT_WAGE))})
 
 	legacy = {k: frappe.db.has_column("Provision Type", k) for k in ("include_basic", "include_housing", "include_transport", "include_other")}
 	for name in frappe.get_all("Provision Type", filters={"basis": ("in", EMPLOYEE_BASES)}, pluck="name"):

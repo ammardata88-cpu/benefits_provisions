@@ -14,7 +14,7 @@ LEAVE = "Annual Leave (Employees)"
 EMPLOYEE_BASES = (EOS, LEAVE)
 MONTHS = {"Monthly": 1, "Quarterly": 3, "Semi-Annual": 6, "Annual": 12}
 # Currency fields of Salary Structure Assignment that are not part of the monthly wage
-NOT_WAGE = {"variable", "taxable_earnings_till_date", "tax_deducted_till_date", "leave_encashment_amount_per_day", "max_benefits"}
+NOT_WAGE = {"annual_gross_earning", "ctc", "variable", "taxable_earnings_till_date", "tax_deducted_till_date", "leave_encashment_amount_per_day", "max_benefits"}
 
 
 def r2(value):
@@ -70,6 +70,8 @@ def wage_of(assignment, components, payroll_only=False):
 		return 0
 	total = 0
 	for c in components:
+		if c.get("fieldname") in NOT_WAGE:
+			continue
 		if cint(c.get("include")) and (not payroll_only or cint(c.get("in_payroll"))):
 			total += flt(assignment.get(c.get("fieldname")))
 	return r2(total)
