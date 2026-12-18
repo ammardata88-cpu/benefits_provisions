@@ -1,0 +1,430 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-18 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "employee",
+  "employee_name",
+  "company",
+  "reason",
+  "cb1",
+  "joining_date",
+  "last_working_date",
+  "posting_date",
+  "service_days",
+  "service_years",
+  "sec_wage",
+  "wage_components",
+  "sec_am",
+  "monthly_wage",
+  "sec_e",
+  "full_award",
+  "award_percent",
+  "cb_e",
+  "award",
+  "sec_l",
+  "unused_leave_days",
+  "edit_leave_days",
+  "cb_l",
+  "leave_encashment",
+  "sec_o",
+  "other_dues",
+  "other_dues_account",
+  "cb_o",
+  "advances_to_deduct",
+  "advance_account",
+  "other_deductions",
+  "other_deductions_account",
+  "sec_s",
+  "net_settlement",
+  "bank_account",
+  "cb_s",
+  "journal_entry",
+  "payment_entry",
+  "sec_r",
+  "calc_notes",
+  "remarks",
+  "provision_type",
+  "is_direct",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "EOS-.YYYY.-.####",
+   "reqd": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "default": "EOS-.YYYY.-.####"
+  },
+  {
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "employee_name",
+   "fieldtype": "Data",
+   "label": "Employee Name",
+   "read_only": 1,
+   "in_list_view": 1,
+   "fetch_from": "employee.employee_name"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reason",
+   "fieldtype": "Select",
+   "label": "Reason for Leaving",
+   "options": "\nTermination or Contract End\nResignation\nDismissal under Article 80\nForce Majeure, Marriage or Childbirth (Article 87)\nDeath or Disability",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "joining_date",
+   "fieldtype": "Date",
+   "label": "Joining Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_working_date",
+   "fieldtype": "Date",
+   "label": "Last Working Date",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "service_days",
+   "fieldtype": "Int",
+   "label": "Service Days",
+   "read_only": 1
+  },
+  {
+   "fieldname": "service_years",
+   "fieldtype": "Float",
+   "label": "Service Years",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_wage",
+   "fieldtype": "Section Break",
+   "label": "Wage Components",
+   "depends_on": "eval:1",
+   "description": "Fields of the Salary Structure Assignment that make up the monthly wage."
+  },
+  {
+   "fieldname": "wage_components",
+   "fieldtype": "Table",
+   "label": "Components",
+   "options": "Provision Wage Component"
+  },
+  {
+   "fieldname": "sec_am",
+   "fieldtype": "Section Break",
+   "label": "Monthly Wage"
+  },
+  {
+   "fieldname": "monthly_wage",
+   "fieldtype": "Currency",
+   "label": "Monthly Wage",
+   "read_only": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "sec_e",
+   "fieldtype": "Section Break",
+   "label": "End of Service Award"
+  },
+  {
+   "fieldname": "full_award",
+   "fieldtype": "Currency",
+   "label": "Full Award (Article 84)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "award_percent",
+   "fieldtype": "Percent",
+   "label": "Entitlement",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_e",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "award",
+   "fieldtype": "Currency",
+   "label": "Award Due",
+   "read_only": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "sec_l",
+   "fieldtype": "Section Break",
+   "label": "Unused Leave"
+  },
+  {
+   "fieldname": "unused_leave_days",
+   "fieldtype": "Float",
+   "label": "Unused Leave Days",
+   "read_only_depends_on": "eval:!doc.edit_leave_days"
+  },
+  {
+   "fieldname": "edit_leave_days",
+   "fieldtype": "Check",
+   "label": "Enter the Days Manually"
+  },
+  {
+   "fieldname": "cb_l",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "leave_encashment",
+   "fieldtype": "Currency",
+   "label": "Leave Encashment",
+   "read_only": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "sec_o",
+   "fieldtype": "Section Break",
+   "label": "Other Dues and Deductions"
+  },
+  {
+   "fieldname": "other_dues",
+   "fieldtype": "Currency",
+   "label": "Other Dues"
+  },
+  {
+   "fieldname": "other_dues_account",
+   "fieldtype": "Link",
+   "label": "Other Dues Account",
+   "options": "Account",
+   "description": "flt(doc.other_dues)"
+  },
+  {
+   "fieldname": "cb_o",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "advances_to_deduct",
+   "fieldtype": "Currency",
+   "label": "Advances to Deduct"
+  },
+  {
+   "fieldname": "advance_account",
+   "fieldtype": "Link",
+   "label": "Advance Account",
+   "options": "Account",
+   "description": "flt(doc.advances_to_deduct)"
+  },
+  {
+   "fieldname": "other_deductions",
+   "fieldtype": "Currency",
+   "label": "Other Deductions"
+  },
+  {
+   "fieldname": "other_deductions_account",
+   "fieldtype": "Link",
+   "label": "Other Deductions Account",
+   "options": "Account",
+   "description": "flt(doc.other_deductions)"
+  },
+  {
+   "fieldname": "sec_s",
+   "fieldtype": "Section Break",
+   "label": "Settlement"
+  },
+  {
+   "fieldname": "net_settlement",
+   "fieldtype": "Currency",
+   "label": "Net Settlement",
+   "read_only": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "bank_account",
+   "fieldtype": "Link",
+   "label": "Pay From (optional)",
+   "options": "Account"
+  },
+  {
+   "fieldname": "cb_s",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Settlement Entry",
+   "options": "Journal Entry",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "payment_entry",
+   "fieldtype": "Link",
+   "label": "Payment Entry",
+   "options": "Journal Entry",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "sec_r",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "calc_notes",
+   "fieldtype": "Small Text",
+   "label": "Calculation Notes",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "provision_type",
+   "fieldtype": "Link",
+   "label": "Provision Type",
+   "options": "Provision Type",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "is_direct",
+   "fieldtype": "Check",
+   "label": "Direct Cost",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "End of Service Settlement",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Benefits and Provisions",
+ "name": "End of Service Settlement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "share": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "share": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "share": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "share": 1,
+   "delete": 0
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "share": 1,
+   "delete": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "title_field": "employee_name"
+}

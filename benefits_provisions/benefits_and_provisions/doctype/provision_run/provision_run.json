@@ -1,0 +1,305 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-18 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 0,
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "provision_type",
+  "run_type",
+  "company",
+  "basis",
+  "cb1",
+  "from_date",
+  "to_date",
+  "posting_date",
+  "manual_amount",
+  "opening_contra_account",
+  "allow_unallocated",
+  "sec_d",
+  "details",
+  "sec_t",
+  "employee_count",
+  "total_required",
+  "total_booked",
+  "cb_t",
+  "total_charge",
+  "unallocated_balance",
+  "sec_j",
+  "journal_entry",
+  "calc_notes",
+  "remarks",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "PRV-.YYYY.-.####",
+   "reqd": 1,
+   "hidden": 1,
+   "no_copy": 1,
+   "default": "PRV-.YYYY.-.####"
+  },
+  {
+   "fieldname": "provision_type",
+   "fieldtype": "Link",
+   "label": "Provision Type",
+   "options": "Provision Type",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "run_type",
+   "fieldtype": "Select",
+   "label": "Entry Type",
+   "options": "Periodic Accrual\nOpening Balance",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "default": "Periodic Accrual"
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1
+  },
+  {
+   "fieldname": "basis",
+   "fieldtype": "Data",
+   "label": "Calculation Basis",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From",
+   "reqd": 1
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "manual_amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "depends_on": "eval:doc.basis=='Manual Amount'"
+  },
+  {
+   "fieldname": "opening_contra_account",
+   "fieldtype": "Link",
+   "label": "Opening Difference Account",
+   "options": "Account",
+   "description": "doc.run_type=='Opening Balance'"
+  },
+  {
+   "fieldname": "allow_unallocated",
+   "fieldtype": "Check",
+   "label": "Old Balance Is Handled Separately",
+   "depends_on": "eval:doc.run_type=='Periodic Accrual' && flt(doc.unallocated_balance)",
+   "description": "Tick only if the balance without employee names will be cleared by another entry. Otherwise run an Opening Balance first."
+  },
+  {
+   "fieldname": "sec_d",
+   "fieldtype": "Section Break",
+   "label": "Details by Employee",
+   "depends_on": "eval:['End of Service (Employees)','Annual Leave (Employees)'].includes(doc.basis)"
+  },
+  {
+   "fieldname": "details",
+   "fieldtype": "Table",
+   "label": "Employees",
+   "options": "Provision Run Detail",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sec_t",
+   "fieldtype": "Section Break",
+   "label": "Totals"
+  },
+  {
+   "fieldname": "employee_count",
+   "fieldtype": "Int",
+   "label": "Number of Employees",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_required",
+   "fieldtype": "Currency",
+   "label": "Total Required",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_booked",
+   "fieldtype": "Currency",
+   "label": "Total Booked",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb_t",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_charge",
+   "fieldtype": "Currency",
+   "label": "Period Charge",
+   "read_only": 1,
+   "in_list_view": 1,
+   "bold": 1
+  },
+  {
+   "fieldname": "unallocated_balance",
+   "fieldtype": "Currency",
+   "label": "Balance Without Employee Names",
+   "read_only": 1,
+   "depends_on": "eval:['End of Service (Employees)','Annual Leave (Employees)'].includes(doc.basis)",
+   "description": "Amount already in the provision account that is not linked to an employee, for example from manual entries."
+  },
+  {
+   "fieldname": "sec_j",
+   "fieldtype": "Section Break",
+   "label": "Journal Entry"
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "calc_notes",
+   "fieldtype": "Small Text",
+   "label": "Calculation Notes",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Provision Run",
+   "read_only": 1,
+   "no_copy": 1,
+   "print_hide": 1,
+   "search_index": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Benefits and Provisions",
+ "name": "Provision Run",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "share": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "HR Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "share": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Accounts Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "share": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "HR User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "share": 1,
+   "delete": 0
+  },
+  {
+   "role": "Accounts User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "export": 1,
+   "share": 1,
+   "delete": 0
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1,
+ "autoname": "naming_series:",
+ "naming_rule": "By \"Naming Series\" field",
+ "title_field": "provision_type"
+}

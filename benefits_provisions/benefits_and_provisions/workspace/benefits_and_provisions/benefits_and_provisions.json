@@ -1,0 +1,162 @@
+{
+ "charts": [],
+ "content": "[{\"id\": \"bp_head\", \"type\": \"header\", \"data\": {\"text\": \"<span class=\\\"h4\\\"><b>Benefits and Provisions</b></span>\", \"col\": 12}}, {\"id\": \"bp_desc\", \"type\": \"paragraph\", \"data\": {\"text\": \"Leave pay, end of service settlements, and monthly provisions for employees and for other costs. Every journal entry is created as a draft for the accountant to approve.\", \"col\": 12}}, {\"id\": \"bp_sc0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Provision Runs\", \"col\": 3}}, {\"id\": \"bp_sc1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Leave Pay\", \"col\": 3}}, {\"id\": \"bp_sc2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"End of Service Settlements\", \"col\": 3}}, {\"id\": \"bp_sc3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Provision Types\", \"col\": 3}}, {\"id\": \"bp_sp\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"bp_card0\", \"type\": \"card\", \"data\": {\"card_name\": \"Documents\", \"col\": 4}}, {\"id\": \"bp_card1\", \"type\": \"card\", \"data\": {\"card_name\": \"Setup\", \"col\": 4}}, {\"id\": \"bp_card2\", \"type\": \"card\", \"data\": {\"card_name\": \"Related\", \"col\": 4}}]",
+ "creation": "2026-12-18 12:00:00.000000",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 1,
+ "icon": "money-coins-1",
+ "idx": 0,
+ "is_hidden": 0,
+ "label": "Benefits and Provisions",
+ "links": [
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Documents",
+   "link_count": 3,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Provision Run",
+   "link_count": 0,
+   "link_to": "Provision Run",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Leave Pay",
+   "link_count": 0,
+   "link_to": "Leave Pay",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "End of Service Settlement",
+   "link_count": 0,
+   "link_to": "End of Service Settlement",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Setup",
+   "link_count": 1,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Provision Type",
+   "link_count": 0,
+   "link_to": "Provision Type",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Related",
+   "link_count": 4,
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Leave Application",
+   "link_count": 0,
+   "link_to": "Leave Application",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Salary Structure Assignment",
+   "link_count": 0,
+   "link_to": "Salary Structure Assignment",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Journal Entry",
+   "link_count": 0,
+   "link_to": "Journal Entry",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 1,
+   "label": "General Ledger",
+   "link_count": 0,
+   "link_to": "General Ledger",
+   "link_type": "Report",
+   "onboard": 0,
+   "type": "Link"
+  }
+ ],
+ "modified": "2026-12-18 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Benefits and Provisions",
+ "name": "Benefits and Provisions",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 30.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Provision Runs",
+   "link_to": "Provision Run",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Leave Pay",
+   "link_to": "Leave Pay",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "End of Service Settlements",
+   "link_to": "End of Service Settlement",
+   "type": "DocType"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Provision Types",
+   "link_to": "Provision Type",
+   "type": "DocType"
+  }
+ ],
+ "title": "Benefits and Provisions"
+}
